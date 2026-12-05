@@ -63,6 +63,56 @@ RF-IRSynNet：用于鲁棒无人机识别的跨模态射频-红外融合
 
 ## VLA
 
+### 2026
+
+### [1] SUN J W, ZHANG W Y, QI Z K, et al. VLA-JEPA: Enhancing vision-language-action model with latent world model[C]//Proceedings of the European Conference on Computer Vision (ECCV). Lecture Notes in Computer Science, Vol. 17064. Cham: Springer, 2026: 478-497.
+VLA-JEPA：以潜在世界模型增强视觉-语言-动作模型
+
+<details>
+<summary>摘要</summary>
+
+在互联网规模视频上预训练视觉-语言-动作（VLA）策略具有吸引力，但当前的潜在动作目标往往学到错误的东西：它们仍然锚定于像素变化，而非与动作相关的状态转移，因而容易受到外观偏差、无关运动和信息泄漏的影响。我们提出 VLA-JEPA，一种 JEPA 风格的预训练框架，通过设计规避这些陷阱。其核心思想是无泄漏状态预测：目标编码器从未来帧产生潜在表示，而学生通路只看到当前观测——未来信息仅作为监督目标使用，绝不作为输入。通过在潜在空间而非像素空间进行预测，VLA-JEPA 学习到对相机运动和无关背景变化鲁棒的动力学抽象。这形成了一个简单的两阶段配方——JEPA 预训练后接动作头微调——避免了先前潜在动作流程的多阶段复杂性。在 LIBERO、LIBERO-Plus、SimplerEnv 和真实世界操作任务上的实验表明，VLA-JEPA 在泛化性和鲁棒性上相较现有方法取得一致提升。
+
+<img src="assets/framework-VLA-JEPA.png" alt="VLA-JEPA framework" style="width:88%;" />
+
+框架概述：VLA-JEPA 支持在人类视频和机器人数据上进行跨域训练。其中，人类视频在潜在世界建模目标下使用对齐损失进行训练；机器人数据则使用由对齐损失和机器人动作预测损失组成的联合目标进行训练。
+
+</details>
+
+### [2] ZHANG W C, TERVER B, RABBAT M, et al. H-JEPA: End-to-End learning of hierarchical world models for visual planning[PP/OL]. arXiv preprint arXiv:2610.06805, 2026.
+H-JEPA：面向视觉规划的层级世界模型端到端学习
+
+<details>
+<summary>摘要</summary>
+
+利用潜在世界模型进行长时程规划，需要在不同时间尺度与抽象层级上进行推理。现有任务无关的 JEPA 世界模型在单一潜在空间、通常在单一时间尺度上进行预测与规划。我们提出 H-JEPA，一种端到端训练分层动作条件 JEPA 的方法，其中每一层都在自身学到的潜在空间中向更远的未来进行预测。规划自上而下进行：顶层优化朝向目标的进展，每一层的预测成为其下方规划器的子目标。当数据中的因素在分离的时间尺度上演化时，较高层丢弃快速、不可预测的细节，保留较慢的任务相关状态。在四个仿真导航与操作环境中，分层规划优于扁平 JEPA；在 Visual AntMaze 上，三级分层将成功率从 18% 提升至 73%，且规划器计算量更少。消融实验将增益归因于时间分解与高层目标表示两方面。借助逆动力学监督，该方法可扩展到 DROID 中的多样化真实机器人视频，分层在更低规划器计算量下提升了离线规划保真度。
+
+<img src="assets/H-JEPA-train.png" alt="H-JEPA training across temporal scales" style="width:88%;" />
+
+框架概述（训练）：H-JEPA 跨时间尺度训练。(a) 当 w2=1、s2=2 时，第 2 层对每隔一个的第 1 层状态点进行逐点编码，并聚合中间的动作嵌入；淡化列在第 1 层保留但在第 2 层跳过。(b) 每一层在给定前序潜在状态和动作的条件下预测下一潜在状态，SIGReg 对状态进行正则化以防止坍缩。所有层级端到端训练，上层目标的梯度通过下层编码器传播。
+
+<img src="assets/H-JEPA-plan.png" alt="H-JEPA hierarchical planning" style="width:88%;" />
+
+框架概述（规划）：规划沿层级自上而下运行，下层由上层预测的子目标引导。图为 L=2 的两级实例：当前观测与目标观测自底向上编码为初始状态和目标状态；第 2 层通过展开上层动力学模型优化宏动作，并将其最终预测匹配到高层目标；其预测状态成为第 1 层的子目标，第 1 层优化原始动作，并将预测通过编码器提升到第 2 层潜在空间进行比较。
+
+</details>
+
+### 2025
+
+### [1] ZHANG J Z, WANG K Y, LI M H, et al. Uni-NaVid: A video-based vision-language-action model for unifying embodied navigation tasks[C]//Proceedings of Robotics: Science and Systems (RSS). Los Angeles: Robotics: Science and Systems Foundation, 2025.
+Uni-NaVid：一种基于视频的视觉-语言-动作模型，用于统一具身导航任务
+
+<details>
+<summary>摘要</summary>
+
+具身导航是智能机器人的一项基础能力，要求机器人遵循人类指令并在物理环境中自主移动。尽管已取得显著进展，大多数现有导航方法仍针对特定导航任务定制，例如指令跟随、目标搜索、问题回答、人员跟踪等。然而，对高级具身导航日益增长的需求带来了挑战：如何设计一个实用的导航智能体，使其能够自然地整合多种导航任务，并从这些任务之间的协同中受益。为此，我们提出 Uni-NaVid，一种基于视频的视觉-语言-动作（VLA）模型，用于统一不同范式的导航任务，并通过促进不同导航子任务之间的协同来提升导航性能。该 VLA 模型可以直接以自然语言指令和 RGB 视频流为输入，并以端到端方式输出低层机器人动作。为了高效处理大量 RGB 视频流，我们提出一种在线 token 合并策略，在空间和时间上整合相似的视觉信息，将推理速度提升至 5 Hz。为训练 Uni-NaVid，我们收集了跨不同导航任务的 360 万条导航数据样本。在多个导航基准上的大量实验表明，Uni-NaVid 仅使用以自我为中心的 RGB 视频作为输入，就在统一框架内达到了最先进性能。此外，真实世界实验证实了该模型的有效性和效率，显示出其强大的泛化能力。
+
+<img src="assets/framework-Uni-NaVid.png" alt="Uni-NaVid framework" style="width:88%;" />
+
+框架概述：Uni-NaVid 的流程。该方法仅以单视角 RGB 帧和自然语言指令作为输入。对于每一帧，使用视觉编码器提取 64 个视觉 token，然后通过在线 token 合并加速模型，同时保留紧凑的视觉信息。合并后的 token 与指令 token 一起送入大语言模型，以获得导航动作或具身问答的答案。
+
+</details>
+
 ### 2024
 
 ### [1] ZHANG J Z, WANG K Y, LI R, et al. NaVid: Video-based VLM plans the next step for vision-and-language navigation[C]//Proceedings of Robotics: Science and Systems (RSS). Delft: Robotics: Science and Systems Foundation, 2024.

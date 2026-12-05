@@ -63,6 +63,21 @@ RF-IRSynNet：用于鲁棒无人机识别的跨模态射频-红外融合
 
 ## VLA
 
+### 2024
+
+### [1] ZHANG J Z, WANG K Y, LI R, et al. NaVid: Video-based VLM plans the next step for vision-and-language navigation[C]//Proceedings of Robotics: Science and Systems (RSS). Delft: Robotics: Science and Systems Foundation, 2024.
+NaVid：基于视频的视觉语言模型为视觉与语言导航规划下一步
+
+<details>
+<summary>摘要</summary>
+
+视觉与语言导航（VLN）是具身智能的一个关键研究问题，旨在使智能体能够遵循语言指令在未见环境中导航。在该领域，泛化是一个长期存在的挑战，无论是面向分布外场景，还是从仿真到现实（Sim2Real）。本文提出 NaVid，一种基于视频的大型视觉语言模型（VLM），以缓解这种泛化差距。NaVid 首次尝试展示 VLM 在无需任何地图、里程计或深度输入的情况下，达到最先进水平导航性能的能力。遵循人类指令，NaVid 仅需机器人搭载的单目 RGB 相机提供的实时视频流，即可输出下一步动作。我们的形式化方法模仿人类如何导航，并自然摆脱了里程计噪声带来的问题，以及来自地图或深度输入的 Sim2Real 差距。此外，我们基于视频的方法能够有效编码机器人的历史观测，作为用于决策和指令跟随的时空上下文。我们使用从连续环境中收集的 510k 导航样本训练 NaVid，包括动作规划样本和指令推理样本，以及 763k 大规模网络数据。大量实验表明，NaVid 在仿真环境和真实世界中均达到最先进性能，展现出优越的跨数据集迁移和 Sim2Real 迁移能力。因此，我们相信我们提出的 VLM 方法不仅为导航智能体，也为该研究领域规划了下一步。
+
+<img src="assets/framework-NaVid.png" alt="NaVid framework" style="width:88%;" />
+
+框架概述：NaVid 的输入由在线视频观测中的 RGB 帧与人类指令组成。对于每一帧，观测编码器结合指令提取视觉信息，得到指令查询 token 和指令无关 token；在当前步骤，历史帧与当前帧分别使用 4 个和 64 个指令无关 token。文本编码器获得语言 token。由特殊 token `[HIS]`、`[OBS]`、`[NAV]` 分隔，将观测 token 与语言 token 拼接后送入 Vicuna-7B，输出下一步动作。
+
+</details>
 
 
 ## 多模态hash检索

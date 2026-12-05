@@ -67,6 +67,100 @@ RF-IRSynNet：用于鲁棒无人机识别的跨模态射频-红外融合
 
 ## 多模态hash检索
 
+### 2026
+
+### [1] SUN H, HUO Y D, QIN Q B, et al. Intra-class Distribution-guided Generative Hashing with Neighbor Refinement for Cross-modal Retrieval[C]//Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR). Denver: IEEE, 2026: 2671-2681.
+基于类内分布引导与近邻精化的生成式跨模态哈希检索
+<details>
+<summary>摘要</summary>
+近年来跨模态哈希常通过合成训练样本来增强学习，但现有做法存在两点不足：基于插值的生成是确定性的且与类别无关，合成样本紧贴原样本，类内多样性有限，削弱了哈希码的判别能力；依赖生成网络的方法则引入复杂的生成模型，显著增加模型复杂度。为此，该文提出类内分布引导的生成式哈希框架 IDGH，直接从估计出的类内分布中生成合成样本：类内分布估计（IDE）模块刻画每个类别的特征分布，为自适应生成提供依据；近邻引导分布精化（NDR）模块借助相邻类别的分布信息修正估计不准的类分布；分布感知自适应生成（DAG）模块在精化后的分布指导下沿多样方向平移特征，生成信息丰富、语义多样的训练样本。该方法即插即用，可与多种目标函数结合以提升相似性学习效果，在多个基准数据集上优于现有方法。代码：https://github.com/QinLab-WFU/IDGH<br>
+主要框架概述：<br>
+“估计—精化—生成”三阶段数据增强式哈希框架。图像/文本编码器提取特征后，IDE 统计各类别的类内分布；NDR 利用近邻类别的分布校正估计偏差较大的类别；DAG 按精化后的分布对特征做多方向偏移，生成语义多样的合成样本，与真实样本一同送入哈希层，配合任意相似性保持损失联合训练哈希函数。
+</details>
+
+### [2] HAN S, QIN Q B, XIE K Z, et al. Polysemic Semantic Instance Network for Cross-Modal Hashing[C]//Proceedings of the AAAI Conference on Artificial Intelligence. Singapore: AAAI Press, 2026, 40(6): 4592-4600. DOI:10.1609/aaai.v40i6.42459
+面向跨模态哈希的多义语义实例网络
+<details>
+<summary>摘要</summary>
+哈希技术凭借高效、低存储被广泛用于大规模跨模态检索，但多义词、多目标图像、语义描述缺失等语义歧义会显著降低对齐精度与检索性能。现有方法大多采用一对一映射，只保留全局平均语义，难以刻画单个样本内部固有的多义结构。该文提出深度多义语义实例哈希 DPSIH，设计多样语义实例嵌入（DSIE）模块，通过多头自注意力与残差学习融合局部与全局特征，为每个样本生成多个不同的嵌入，以捕获细粒度、多义的语义结构；进一步设计多嵌入语义相关约束，放宽严格对齐限制以提升部分对齐情形下的鲁棒性，并引入最大均值差异（MMD）正则缓解跨模态分布偏移；同时提出嵌入多样性机制，防止各嵌入塌缩为中心化或平均化表示。在四个基准数据集上显著优于现有方法。代码：https://github.com/QinLab-WFU/DPSIH<br>
+主要框架概述：<br>
+图像、文本双分支一对多嵌入架构。DSIE 将全局特征与经多头自注意力加权的局部特征通过残差相加，为每个样本输出多个实例嵌入并映射为多组哈希表示；训练时联合多嵌入语义相关约束（松弛的多对多跨模态对齐）、MMD 分布对齐正则与嵌入多样性正则，使哈希码既能表达多义语义又保持跨模态一致。
+</details>
+
+### [3] PENG L K, SU C, WU W Y, et al. Semantic-Consistent Bidirectional Contrastive Hashing for Noisy Multi-Label Cross-Modal Retrieval[C]//Proceedings of the AAAI Conference on Artificial Intelligence. Singapore: AAAI Press, 2026, 40(29): 24811-24819. DOI:10.1609/aaai.v40i29.39667
+面向噪声多标签跨模态检索的语义一致双向对比哈希
+<details>
+<summary>摘要</summary>
+跨模态哈希将图像、文本等数据编码为紧凑二值码以实现高效检索，但现有方法高度依赖完整、准确标注的数据集，获取成本高昂。现实中的多标签数据普遍存在标签噪声，会严重降低检索性能；同时现有方法往往忽略多标签样本之间固有的“部分语义重叠”，限制了鲁棒性与泛化能力。为此，该文提出语义一致双向对比哈希 SCBCH，包含两个互补模块：跨模态语义一致分类（CSCC）利用跨模态语义一致性估计样本可靠性，削弱噪声标签的影响；双向软对比哈希（BSCH）依据多标签语义重叠程度动态构造软对比样本对，在两个模态之间对语义相近与相异的样本进行自适应对比学习。在四个常用跨模态检索基准上，噪声多标签条件下稳定优于现有方法。<br>
+主要框架概述：<br>
+图文编码器 + 哈希层 + 两个鲁棒学习模块。CSCC 对两个模态中的每个锚点样本在特征空间选取最相似的近邻，依据近邻的语义共识对全部样本自适应重加权（而非硬性过滤）；BSCH 以标签重叠度生成软正/负样本对，进行图像→文本、文本→图像的双向软对比学习，从而在噪声多标签监督下学习可靠的哈希码。
+</details>
+
+### [4] FU H, YAO Z B, TAN C C, et al. ENHash: Error Notebook-Guided Fine-Grained Learning for Unsupervised Cross-Modal Hashing[C]//Proceedings of the AAAI Conference on Artificial Intelligence. Singapore: AAAI Press, 2026, 40(25): 21136-21144. DOI:10.1609/aaai.v40i25.39257
+ENHash：错题本引导的无监督跨模态哈希细粒度学习
+<details>
+<summary>摘要</summary>
+无监督跨模态哈希（UCMH）旨在不依赖人工标注的条件下实现跨模态数据的高效聚类与检索。作者指出现有方法一方面对样本间关系的挖掘不够充分，另一方面其知识挖掘策略与多层感知机（MLP）结构并不匹配。受人类通过总结、分析错误而能从少量数据和经验中快速学习的启发，该文提出 ENHash：经验整合——逐批处理数据并逐步构建全局聚类表示，模拟经验的积累与总结；错题本——基于全局总结识别并记录预测错误的哈希码；错误引导学习——利用从错题中提炼的知识引导哈希函数学习更细粒度的模式。作者称这是首个将认知启发机制引入细粒度无监督跨模态哈希的工作，在三个常用数据集和一个细粒度跨模态数据集上，与八种先进方法相比均取得明显提升。<br>
+主要框架概述：<br>
+以 MLP 哈希网络为主干的“学习—纠错—再学习”闭环。图文特征经哈希网络生成哈希码；经验整合模块按批次累积形成全局聚类表示；错题本对照全局聚类结果找出并存档预测错误的哈希码；错误引导学习模块从错题中提取细粒度知识，反向约束哈希函数的训练。
+</details>
+
+### 2025
+
+### [1] ZOU Q, CHENG S L, CHEN J Y. PromptHash: Affinity-Prompted Collaborative Cross-Modal Learning for Adaptive Hashing Retrieval[C]//Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR). Nashville: IEEE, 2025: 19649-19658.
+PromptHash：面向自适应哈希检索的亲和提示协同跨模态学习
+<details>
+<summary>摘要</summary>
+跨模态哈希是一种高效的数据检索与存储优化方法，但现有方法在语义保持、上下文完整性和信息冗余方面存在明显局限，制约了检索效果。该文提出 PromptHash，基于亲和提示感知的协同学习实现自适应跨模态哈希，作者称这是首个在跨模态哈希中研究亲和提示感知的工作。主要贡献包括：（1）文本亲和提示学习机制，在保持参数高效的同时保留上下文信息，缓解 CLIP 文本编码器输入长度受限导致的长文本信息丢失；（2）自适应门控选择融合（AGSF）结构，将状态空间模型（SSM）与 Transformer 结合，实现精确的跨模态特征整合并过滤冗余信息；（3）提示亲和对齐策略，通过层次化对比学习弥合模态差异。在三个多标签基准数据集上显著优于现有方法，其中在 NUS-WIDE 上图检文、文检图分别提升 18.22% 和 18.65%。代码：https://github.com/ShiShuMo/PromptHash<br>
+主要框架概述：<br>
+端到端的亲和提示协同哈希框架。以 CLIP 图像/文本编码器为骨干，为图像与文本分别设置可学习的亲和提示进行对比学习；AGSF 模块并行利用 SSM 与 Transformer，并通过门控自适应选择、融合跨模态特征；融合特征经哈希层输出哈希码，由层次化的提示亲和对比对齐损失约束跨模态一致性。
+</details>
+
+### [2] SU C, PENG L K, SUN Y, et al. Neighbor-aware Contrastive Disambiguation for Cross-Modal Hashing with Redundant Annotations[C]//Advances in Neural Information Processing Systems 38 (NeurIPS). San Diego: Neural Information Processing Systems Foundation, 2025: 120168-120190. DOI:10.52202/085713-3620
+面向冗余标注跨模态哈希的近邻感知对比消歧
+<details>
+<summary>摘要</summary>
+现有跨模态哈希大多假设可获得完全准确的监督信息，但现实中的标注往往是“冗余”的：每个样本对应一个候选标签集合，其中既包含真实标签也包含冗余的噪声标签。若将所有标注同等看待，会带来两个问题：一是没有显式处理真实标签在标签集中稀疏分布的情况，模型容易过拟合冗余噪声标注；二是冗余噪声标签会引入虚假相似关系，扭曲跨模态语义对齐，降低哈希空间质量。作者认为有效的跨模态哈希需要显式识别并利用候选标注中的真实标签子集，据此提出近邻感知对比消歧框架 NACD：近邻感知置信度重建（NACR）聚合跨模态近邻信息来细化各候选标签的置信度，区分真实标签与冗余噪声标签；类感知鲁棒对比哈希（CRCH）依据标签置信度构建正负样本对，增强对噪声监督的鲁棒性；此外引入量化损失使表示逼近二值，降低量化误差。在三个大规模多模态基准上稳定优于现有方法。代码：https://github.com/Rose-bud/NACD<br>
+主要框架概述：<br>
+“标签消歧 + 鲁棒对比哈希”双模块架构。图文编码器与哈希层输出连续哈希表示；NACR 在跨模态近邻范围内聚合标签信息，重建每个候选标签的置信度；CRCH 以置信度为依据进行类感知的正负对构造与对比学习；量化损失约束表示接近二值码。
+</details>
+
+### [3] LIU J Y, MAO X L, CHE T Y, et al. Distribution-Consistency-Guided Multi-modal Hashing[C]//Proceedings of the AAAI Conference on Artificial Intelligence. Philadelphia: AAAI Press, 2025, 39(11): 12174-12182. DOI:10.1609/aaai.v39i11.33326
+分布一致性引导的多模态哈希
+<details>
+<summary>摘要</summary>
+多模态哈希因检索速度快、存储需求低而受到广泛关注，其中有监督方法借助标签获得更好的性能，但几乎都隐含“训练集不含噪声标签”的假设；而现实中人工标注错误十分常见，会严重损害检索性能。作者通过实验发现了一种“分布一致性模式”：标签中各类别存在与否的 1-0 分布，与哈希码相对各类别中心的相似度高低分布相一致。据此提出分布一致性引导的多模态哈希 DCGMH：首先随机初始化若干类别中心，用于计算相似度的高低分布；然后依据该模式分别筛选出噪声标签与干净标签，降低噪声标签的影响；随后对噪声标签进行纠正——高置信度的纠正结果直接保留，低置信度的样本视为无标签数据，采用无监督方式学习。在三个常用数据集上优于现有方法。代码：https://github.com/LiuJinyu1229/DCGMH<br>
+主要框架概述：<br>
+多模态（图像 + 文本）特征融合后映射到统一汉明空间得到哈希码；哈希码与随机初始化的类别中心计算相似度分布，并与标签的 1-0 分布比对，划分干净/噪声标签；干净样本进行有监督哈希学习，噪声样本进入标签重建分支，高置信度样本以纠正后的标签继续监督，低置信度样本转入无监督学习。
+</details>
+
+### [4] PU R T, SUN Y, QIN Y, et al. Robust Self-Paced Hashing for Cross-Modal Retrieval with Noisy Labels[C]//Proceedings of the AAAI Conference on Artificial Intelligence. Philadelphia: AAAI Press, 2025, 39(19): 19969-19977. DOI:10.1609/aaai.v39i19.34199
+面向噪声标签跨模态检索的鲁棒自步哈希
+<details>
+<summary>摘要</summary>
+跨模态哈希（CMH）因存储成本低、计算效率高而广泛用于大规模跨模态检索，但多数方法默认多模态数据标注正确，而现实中不完美的标注（噪声标签）不可避免。已有少数方法引入自步学习（SPL）由易到难地训练模型，但主要用于缓解特征噪声或离群点，如何利用 SPL 抵御噪声标签对哈希模型的误导仍少有研究。该文模仿人类认知过程，提出鲁棒自步哈希 RSHNL：对比哈希学习（CHL）提升多模态一致性、缩小语义鸿沟；中心聚合学习（CAL）减小类内差异；噪声容忍自步哈希（NSH）动态估计每个样本的学习难度并据此区分噪声标签，对估计为干净的样本对再借助自步正则由易到难逐步学习哈希码。实验表明 RSHNL 明显优于现有 CMH 方法。<br>
+主要框架概述：<br>
+各模态骨干网络提取特征并输出哈希码，CHL 与 CAL 分别从跨模态一致性和类内紧致性两方面约束哈希空间；NSH 依据样本学习难度将其划分为易、难与噪声样本，噪声样本被识别并排除，干净样本按自步权重从易到难参与训练。
+</details>
+
+### [5] LI J X, JIANG L, MA Z Q, et al. Lightweight Contrastive Distilled Hashing for Online Cross-modal Retrieval[C]//Proceedings of the AAAI Conference on Artificial Intelligence. Philadelphia: AAAI Press, 2025, 39(5): 4779-4787. DOI:10.1609/aaai.v39i5.32505
+面向在线跨模态检索的轻量级对比蒸馏哈希
+<details>
+<summary>摘要</summary>
+深度在线跨模态哈希具有存储需求低、检索效率高、跨模态自适应等优势，但仍面临三方面难题：如何提取跨模态数据中共存的语义相关性；如何在处理实时数据流时保持有竞争力的性能；如何以轻量化方式把离线训练学到的知识迁移到在线训练。为此，该文提出轻量级对比蒸馏哈希 LCDH，在知识蒸馏框架中通过相似度矩阵逼近来衔接离线与在线跨模态哈希。教师网络先用 CLIP 提取跨模态特征，融合后送入注意力模块增强表示，再经全连接层得到哈希码，用于对齐在线与离线训练中相似度矩阵的尺寸；学生网络用轻量模型提取视觉与文本特征，经全连接层生成二值码；最后通过让学生的相似度矩阵逼近教师的相似度矩阵，用从教师蒸馏出的共存语义相关性监督轻量学生网络，提升其在线哈希性能。在三个常用数据集上优于部分先进方法。<br>
+主要框架概述：<br>
+离线教师—在线学生的蒸馏架构。教师端：CLIP 图文编码 → 特征融合 → 注意力增强 → FC 哈希层；学生端：轻量图文编码器 → FC 二值码层；两端通过相似度矩阵逼近损失连接，将教师学到的跨模态共存语义迁移到面向流式数据的轻量学生网络。
+</details>
+
+### [6] FAN H Z, CAO Y. Vision-guided Text Mining for Unsupervised Cross-modal Hashing with Community Similarity Quantization[C]//Proceedings of the AAAI Conference on Artificial Intelligence. Philadelphia: AAAI Press, 2025, 39(3): 2843-2851. DOI:10.1609/aaai.v39i3.32290
+基于视觉引导文本挖掘与社区相似度量化的无监督跨模态哈希
+<details>
+<summary>摘要</summary>
+无监督跨模态哈希无需标签即可挖掘数据中的潜在关系并生成紧凑哈希码，检索效率高。但文本模态的表示能力弱于图像模态，难以为联合相似度矩阵的构建提供有力指导；同时多数无监督方法基于成对相似度训练，导致哈希空间中的数据分布不够聚集。该文提出 VTM-UCH：先基于 CLIP 找到每个单词与视觉内容（整幅图像或目标）的一一对应，并根据对应视觉内容的聚类结果计算文本相似度；再定义细粒度的目标级图像相似度，结合文本与图像相似度设计联合相似度矩阵；随后构建无向图，以计算得到的社区作为伪中心，调整成对相似度以改善哈希码分布。在两个常用数据集上精度优于现有方法。代码：https://github.com/louisfanhz/VTMUCH<br>
+主要框架概述：<br>
+“视觉引导文本相似度 + 社区量化”的无监督框架。CLIP 建立词—视觉对应并通过视觉聚类得到文本相似度；与目标级图像相似度融合为联合相似度矩阵；在相似度图上进行社区发现，以社区作为伪中心修正成对相似度，再以修正后的相似度监督图像、文本哈希网络训练。
+</details>
+
 
 
 ## 多模态信息融合

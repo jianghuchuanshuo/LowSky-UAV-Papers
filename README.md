@@ -174,6 +174,36 @@ ENHash：错题本引导的无监督跨模态哈希细粒度学习
 以 MLP 哈希网络为主干的“学习—纠错—再学习”闭环。图文特征经哈希网络生成哈希码；经验整合模块按批次累积形成全局聚类表示；错题本对照全局聚类结果找出并存档预测错误的哈希码；错误引导学习模块从错题中提取细粒度知识，反向约束哈希函数的训练。
 </details>
 
+### [5] CHEN J L, PU R T, PENG D Z, et al. External Guidance Incomplete Cross-Modal Hashing[J]. IEEE Transactions on Image Processing, 2026, 35: 2596-2608. DOI:10.1109/TIP.2026.3671612
+外部引导的不完整跨模态哈希
+<details>
+<summary>摘要</summary>
+跨模态哈希（CMH）通过为异构模态学习紧凑的二值表示以桥接语义鸿沟，从而实现高效检索。现有大多数深度跨模态哈希方法均建立在多模态数据完整、且跨模态完美配对这一假设之上。然而该假设在现实中很难成立：由于数据采集过程中的不一致、不均衡或噪声，真实多模态数据集常常出现模态缺失。为处理这类不完整数据，现有的不完整跨模态哈希（ICMH）方法通常借助可用模态的内部信号重建缺失信息，但这些内部引导的补全策略对分布偏移高度敏感，在未见或分布外数据上会出现显著性能退化。受人类借助外部知识提升认知的学习机制启发，该文提出外部引导的不完整跨模态哈希（EGICH）框架以突破上述局限。具体而言，首先设计外部引导补全（CEG）模块，利用外部知识库中丰富的语义信息扩展语义边界，准确重建缺失样本的语义；随后引入外部引导一致性学习（CLEG）模块，以外部引导重建的特征为锚点，将样本表示与标签语义对齐，从而有效缓解跨模态偏差；最后提出语义感知对比哈希（SCH）模块，依据语义相似度细化特征分布，拉近语义相关样本、推开无关样本，实现正样本对之间的细粒度判别。据作者所知，这是首次将外部知识引入不完整跨模态哈希的尝试。大量实验表明，EGICH 在多种模态缺失场景下均一致且显著优于 11 种先进方法。代码：https://github.com/chenjiali27/EGICH<br>
+<img src="assets/framework-EGICH.png" alt="EGICH framework" style="width:88%;" /><br>
+主要框架概述：<br>
+三模块串联的“外部知识引导—一致性对齐—语义感知哈希”框架。①外部引导补全（CEG）：以 WordNet 作为外部知识库，由标签语义检索相关词义并经 CLIP 编码为语义特征，结合标签中心完成缺失模态特征的重建；②外部引导一致性学习（CLEG）：以外部引导重建的表示作为锚点，将各模态样本特征拉向对应的重建特征，使表示与标签语义对齐、抑制跨模态偏差；③语义感知对比哈希（SCH）：按标签相似度为不同正样本对分配语义感知权重，调整特征空间中正样本的分布，最终输出统一哈希码。
+</details>
+
+### [6] LUO Z X, SHU Z Q. Retrieval-Guided Completion Hashing with Token–Patch Alignment for Incomplete Cross-Modal Retrieval[C]//Proceedings of the Thirty-Fifth International Joint Conference on Artificial Intelligence (IJCAI). 2026: 1478-1486.
+面向不完整跨模态检索的检索引导补全哈希与 Token–Patch 对齐
+<details>
+<summary>摘要</summary>
+跨模态哈希凭借高存储效率与快速检索能力，已被广泛应用于跨模态检索任务。然而在实际应用中，多模态数据常常面临模态缺失问题，导致语义不完整，并严重损害跨模态对齐与基于哈希的检索性能。为此，该文提出一种新的不完整跨模态检索框架——检索引导补全哈希与 Token–Patch 对齐（RGCH-TPA）。具体而言，该方法首先基于完整样本的特征构建动态记忆库，利用可用模态检索并定位不完整样本的相似区域，从而在可用模态条件下借助检索到的专家信号完成缺失数据的模态内重建。此外，引入 Token–Patch 级跨模态对齐机制，建模文本 token 与图像 patch 之间的交互，同时联合整合全局表示，进一步增强所学跨模态表示的可判别性与鲁棒性。在三个基准数据集上的大量实验表明，RGCH-TPA 在不同模态缺失比例下均一致优于其他先进的不完整跨模态哈希方法。代码：https://github.com/szq0816/RGCH-TPA<br>
+<img src="assets/framework-RGCH-TPA.png" alt="RGCH-TPA framework" style="width:88%;" /><br>
+主要框架概述：<br>
+由特征提取、检索引导补全、Token–Patch 对齐增强、哈希学习四部分构成的框架。①多模态特征提取：以预训练 CLIP 的 ViT 与 GPT-2 分别作为图像、文本编码器，对缺失模态以零填充保持输入对齐；②RGC（检索引导补全）模块：基于完整样本特征维护动态记忆库，以可用模态特征为查询检索 Top-K 相似专家特征，经模态感知上下文路由器分配专家权重，再由 FFN 与求和完成缺失模态重建，并受补全损失约束；③TPAE 模块：在文本 token 与图像 patch 之间做细粒度语义交互，经 softmax 加权、交叉融合与 Fusion Layer 得到对齐的全局表示，并受 TPA 损失与重构损失约束；④哈希学习：融合表示经 Hash Layer 输出二值码，由相似性保持损失与哈希损失联合训练，形成“检索反馈持续精化补全”的闭环。
+</details>
+
+### [7] ZHENG C Q, LI Y F, ZHU L, et al. From Incomplete to Valuable: Partial Cross-Modal Hashing via Coarse-to-Fine Semantic Completion[J]. IEEE Transactions on Multimedia, 2026, 28: 12170-12181. DOI:10.1109/TMM.2026.3714589
+从不完整到有价值：基于由粗到细语义补全的部分跨模态哈希
+<details>
+<summary>摘要</summary>
+现有跨模态检索方法依赖各模态完整且可获取的数据来准确刻画模态间关系。然而真实世界数据集往往并不完整，即便缺失单一模态也可能破坏这些关联并显著降低检索性能。为应对该挑战，该文提出基于由粗到细语义补全的部分跨模态哈希方法（PCH-CFSC），面向具有挑战性的部分跨模态检索。具体而言，提出部分模态补全网络，先对不完整数据进行粗粒度填充，以增强数据完整性并建立基础的跨模态语义一致性；随后引入基于跨模态 Transformer 架构的近邻语义引导精化网络进一步校准数据，从而更准确地刻画多模态数据中复杂的语义关系。此外，结合关系图与对抗训练策略学习哈希函数，保证生成的哈希码在跨模态间保持高度一致并具备强判别能力。实验结果表明该方法性能强劲，验证了其在部分模态数据下的有效性与鲁棒性。代码：https://github.com/Lyf1590/PCH-CFSC<br>
+<img src="assets/framework-PCH-CFSC.png" alt="PCH-CFSC framework" style="width:88%;" /><br>
+主要框架概述：<br>
+由粗到细补全再学习哈希的三阶段框架。①部分数据补全网络：基于模态内与模态间的近邻信息对部分模态数据做粗粒度填充，再由模态特定的 CLIP 编码器精化特征，完成“粗补全”；②近邻语义引导精化网络：以跨模态 Transformer 编码器融合多模态表示，构建聚合的多模态相似度矩阵，结合语义对比学习（S⁺/S⁻）与图像/文本分类预测对特征做“细校准”；③结构感知图哈希网络：依据标签构建关系图学习图相似性，经对抗训练与二值量化输出跨模态一致、判别性强的哈希码，最终完成查询图像到检索结果的映射。
+</details>
+
 ### 2025
 
 ### [1] ZOU Q, CHENG S L, CHEN J Y. PromptHash: Affinity-Prompted Collaborative Cross-Modal Learning for Adaptive Hashing Retrieval[C]//Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR). Nashville: IEEE, 2025: 19649-19658.

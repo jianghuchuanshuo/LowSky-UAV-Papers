@@ -8,18 +8,19 @@ SkyJEPA：面向四旋翼无人机零样本 sim-to-real 控制的长时程世界
 <details>
 <summary>摘要</summary>
 精确的动力学模型对于机器人系统的知情决策至关重要，特别是对于在不确定条件下运行的敏捷飞行器而言。神经网络动力学模型对于捕获复杂的非线性效应具有吸引力，但现有的预测方法难以进行长时预测，因为它们的自回归滚动机制放大了误差随时间的变化。联合嵌入预测结构( Joint Embedding Predictive Architectures，JEPA )通过在潜在空间中建模动态提供了一种令人信服的替代方案，但先前JEPA风格的机器人导航方法主要是针对运动学级规划进行研究的，在高频控制方面的研究有限。在这项工作中，我们介绍了用于实时四旋翼控制的JEPA风格模型。 该方法将潜在动力学模型与一种新颖的物理启发探测器相结合，将冻结的潜在状态映射到可解释的状态，从而实现基于物理的长视距预测。此外，我们将学习到的模型与基于采样的最优控制解决方案相结合，以利用其在嵌入式硬件上实时控制的预测能力。最后，为了减少对昂贵和不安全的真实世界数据收集的依赖，我们开发了用于自动生成数据集的结构化管道。大量的开环和室外闭环实验证明了准确的预测，鲁棒的零样本实时传输，以及在不同操作条件下的强泛化能力。
-<img width="1761" height="510" alt="image" src="https://github.com/user-attachments/assets/a4aa11e3-9604-4bbc-85f9-b45ced7e27d6" /> （框架图）
+<img width="" height="510" alt="image" src="https://github.com/user-attachments/assets/a4aa11e3-9604-4bbc-85f9-b45ced7e27d6" /> （框架图）
 对提出的框架进行概述:我们学习了一个JEPA风格的潜在动力学模型，并通过一个物理启发的探测器将抽象的嵌入映射到物理上有意义的状态，从而实现了稳定的长视距四旋翼飞行器预测。该模型完全基于领域随机化的仿真数据进行训练，并部署在基于采样的控制器中，在室外飞行实验中得到了验证，实现了实时执行和鲁棒的零样本近真实传输。（框架图描述）
 </details>
 
 ### 2025：
-[1] Yuan C, Zhou Y H, Guo C H, et al. Seeing with Words: Interpretable Language-Guided Drone Geo-localization via LLM-Enriched Semantic Attribute Alignment[J]. IEEE Transactions on Multimedia, 2025, 28: 2132-2144. DOI: ...
-Seeing with Words：基于大模型增强语义属性对齐的可解释语言引导无人机地理定位
-> 摘要
-<details><summary>摘要</summary>
-Natural language-guided drone geo-localization (DGL) provides an intuitive and scalable mode of human-drone interaction for tasks such as search, rescue, and surveillance. Recent Vision-Language Models (VLMs) can learn semantic correspondences between text and images during fine-tuning. However, their performance in DGL tasks remains constrained, as complex instructions and cluttered scenes often cause semantic dilution and granularity mismatch, leading to weak cross-modal alignment. Consequently, the models struggle with ambiguous queries and fail to accurately ground objects. To address these challenges, we propose SAA-DGL, a framework for interpretable language-guided Drone Geo-Localization that enriches Semantic Attribute Alignment (SAA) with large language models (LLMs). It introduces two parameter-free cross-modal fusion modules: (1) the LLM-driven Cross-modal Semantic Attribute Enrichment (LCSAE), which extracts fine-grained attributes (e.g., color, shape, position) from text and embeds them into visual features as explicit semantic anchors, producing semantically enriched cross-modal representations; and (2) the Bidirectional Feature Alignment (BFA), which fuses visual and textual features via fusion relationships between visual and textual features via similarity-driven mechanisms, enabling effective integration of enriched visual and textual information. This design improves cross-modal consistency and interpretability while preserving pretrained alignment priors and enhancing training efficiency. Experiments on the GeoText-1652 benchmark show that SAA-DGL achieves state-of-the-art performance and strong robustness under complex visual and linguistic disturbances, validating its effectiveness for challenging geo-localization scenarios.
+### [1] Yuan C, Zhou Y H, Guo C H, et al. Seeing with Words: Interpretable Language-Guided Drone Geo-localization via LLM-Enriched Semantic Attribute Alignment[J]. IEEE Transactions on Multimedia, 2025, 28: 2132-2144.（GB/T引用格式）
+Seeing with Words：基于大模型增强语义属性对齐的可解释语言引导无人机地理定位（中文标题）
+<details>
+<summary>摘要</summary>
+自然语言引导的无人机地理定位（DGL）为搜救、监视等任务提供了一种直观且可扩展的人机交互方式。近期的视觉语言模型（VLM）能够在微调阶段学习文本与图像之间的语义对应关系。但它们在 DGL 任务上的表现仍受限制：复杂指令与杂乱场景常常造成语义稀释、粒度不匹配，跨模态对齐效果较差，使得模型难以处理模糊查询，无法精准定位目标。针对上述问题，本文提出 SAA‑DGL：一种由大语言模型（LLM）增强语义属性对齐（SAA）的可解释语言引导无人机地理定位框架。该框架包含两个无需额外参数的跨模态融合模块：（1）由大模型驱动的跨模态语义属性增强模块（LCSAE），从文本中提取颜色、形状、位置等细粒度属性，并将其作为显式语义锚点嵌入视觉特征，生成语义增强的跨模态表征；（2）双向特征对齐模块（BFA），基于相似性机制融合视觉与文本特征，实现增强后图文信息的有效结合。该方案在保留预训练对齐先验、提升训练效率的同时，改善跨模态一致性与可解释性。在 GeoText‑1652 基准数据集上的实验表明，SAA‑DGL 取得了最优性能，并且在复杂视觉、语言扰动下具备较强鲁棒性，验证了其在高难度地理定位场景下的有效性。
 </details>
 [论文pdf](./assets/Yuan 等 - Seeing with Words Interpretable Language-Guided Drone Geo-localization via LLM-Enriched Semantic At.pdf)
+
 
 
 

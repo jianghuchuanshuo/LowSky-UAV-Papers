@@ -1,12 +1,20 @@
-# **ModalWeave Lab**
+<h1 align="center">
+  <img src="https://github.com/user-attachments/assets/e84e084e-dcc6-431f-b5a5-c32ca0581c74" width="144" alt="ModalWeave Lab Logo" />
+  <br />
+  ModalWeave Lab
+</h1>
 
-## 象纬多模态智能研究团队
+<p align="center">
+  <strong>象纬多模态智能研究团队</strong><br />
+  Multimodal Intelligence Research Group
+</p>
 
-**Multimodal Intelligence Research Group**
+<p align="center">
+  融汇万象，洞见世界。<br />
+  <em>Weaving Modalities, Understanding the World.</em>
+</p>
 
-*Weaving Modalities, Understanding the World.*
 
-**融汇万象，洞见世界。**
 
 # Multimodal-LowSky-UAV-Papers
 A curated reading list for low-altitude UAV control, recognition, navigation, localization, and multimodal information processing.

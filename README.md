@@ -1,4 +1,14 @@
-# Multimodal Information Processing-LowSky-UAV-Papers
+# **ModalWeave Lab**
+
+## 象纬多模态智能研究团队
+
+**Multimodal Intelligence Research Group**
+
+*Weaving Modalities, Understanding the World.*
+
+**融汇万象，洞见世界。**
+
+# Multimodal-LowSky-UAV-Papers
 A curated reading list for low-altitude UAV control, recognition, navigation, localization, and multimodal information processing.
 
 ## 开放词汇-无人机-导航/航迹预测/航迹规划

@@ -1,4 +1,4 @@
-# LowSky-UAV-Papers
+# Multimodal Information Processing-LowSky-UAV-Papers
 A curated reading list for low-altitude UAV control, recognition, navigation, localization, and multimodal information processing.
 
 ## 开放词汇-无人机-导航/航迹预测/航迹规划
